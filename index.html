@@ -4,425 +4,739 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-site-verification" content="4p77C5GEWt-hjmjrLkpHRGxvIWn1XLBqyT5LGzmFm2Q" />
-  <title>YWS Workshop - Yassin Working Station</title>
+<title>YWS Workshop</title>
 <style>
 :root {
-  --bg:#101522; --panel:#192235; --panel2:#202c42;
-  --line:#303e56; --text:#edf3ff; --muted:#9eabc1;
-  --blue:#4389ff; --green:#31c48d; --orange:#f2a94b;
+  --bg:#081426;
+  --panel:#12243b;
+  --panel2:#192f4b;
+  --blue:#2785ff;
+  --green:#20c58a;
+  --orange:#f2a93b;
+  --red:#ef6262;
+  --text:#edf4ff;
+  --muted:#9db0c9;
+  --border:#29415f;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{height:66px;background:#151e30;border-bottom:1px solid var(--line);
-display:flex;align-items:center;justify-content:space-between;padding:0 24px}
-.brand{font-size:21px;font-weight:bold}.brand span{color:#66a1ff}
-header small{color:var(--muted)}
-.layout{display:flex;min-height:calc(100vh - 66px)}
-nav{width:220px;background:#151e30;padding:18px 12px;border-right:1px solid var(--line)}
-nav button{display:block;width:100%;padding:13px;margin:4px 0;background:transparent;
-color:var(--muted);border:0;text-align:left;border-radius:8px;cursor:pointer;font-size:14px}
-nav button:hover,nav button.active{background:#263754;color:white}
-main{flex:1;padding:26px;max-width:1500px;margin:auto;width:100%}
-h1{font-size:27px;margin:0 0 8px}h2{font-size:19px;margin:0 0 15px}
-h3{font-size:16px;margin:0 0 9px}
-p{color:var(--muted);line-height:1.5}
-small,.muted{color:var(--muted)}
-.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
-.stat{font-size:28px;font-weight:bold;margin-top:8px}
-button,.btn{background:var(--blue);color:white;border:0;padding:11px 15px;
-border-radius:8px;cursor:pointer;font-weight:bold}
-button:hover,.btn:hover{filter:brightness(1.12)}
-button.secondary{background:var(--panel2);border:1px solid var(--line)}
-button.danger{background:#9f3945}
-button:disabled{opacity:.4;cursor:not-allowed}
-input,textarea,select{width:100%;padding:12px;background:#111a29;color:white;
-border:1px solid var(--line);border-radius:8px;margin:7px 0 13px;font:inherit}
-textarea{min-height:95px;resize:vertical}
-label{font-size:13px;color:var(--muted)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.between{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.section{display:none}.section.active{display:block}
-.card{cursor:pointer;transition:.15s}
-.card:hover{border-color:#6099ff;transform:translateY(-2px)}
-.progress{height:9px;background:#0e1624;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:var(--green);width:0}
-.tag{display:inline-block;padding:5px 8px;border-radius:6px;background:#263754;
-color:#b8d2ff;font-size:11px;margin:3px}
-.tag.green{background:#164b3c;color:#8af0c4}
-.tag.orange{background:#59421f;color:#ffd18a}
-.list-item{padding:13px 0;border-bottom:1px solid var(--line)}
-.list-item:last-child{border:0}
-.task{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
-.task input{width:18px;margin:2px 0}
-.task.done .taskname{text-decoration:line-through;color:var(--muted)}
-.employee{padding:12px;background:var(--panel2);border-radius:9px;margin:7px 0}
-.empty{padding:30px;text-align:center;color:var(--muted)}
-.modal-bg{position:fixed;inset:0;background:#000b;display:none;align-items:center;
-justify-content:center;padding:18px;z-index:10}
-.modal-bg.show{display:flex}
-.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;
-padding:22px;width:min(760px,100%);max-height:90vh;overflow:auto}
-.modal h2{margin-bottom:8px}
-.notice{background:#263754;border-left:4px solid var(--blue);padding:12px;
-border-radius:6px;color:#d5e4ff;margin:15px 0;line-height:1.5}
-.warning{border-left-color:var(--orange);background:#382e20;color:#ffe0ae}
-.success{border-left-color:var(--green);background:#163b32;color:#b7f5dc}
-.daybox{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0}
-.day{background:#111a29;border:1px solid var(--line);border-radius:7px;padding:10px 3px;
-text-align:center;font-size:12px;color:var(--muted)}
-.day.current{border-color:var(--blue);color:white}
-.day.passed{background:#164b3c;color:#9cf0ca}
-hr{border:0;border-top:1px solid var(--line);margin:18px 0}
-@media(max-width:700px){
- .layout{display:block}nav{width:100%;display:flex;overflow:auto;padding:8px}
- nav button{white-space:nowrap;width:auto}main{padding:16px}
- header{padding:0 14px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+  background:#0c1c31;border-bottom:1px solid var(--border);
+  padding:18px 24px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  background:var(--blue);width:45px;height:45px;border-radius:12px;
+  display:grid;place-items:center;font-size:21px;font-weight:bold;
+}
+.brand h1{font-size:21px;margin:0}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.boss{color:#b9d5ff;font-size:14px}
+.layout{display:flex;min-height:calc(100vh - 80px)}
+nav{
+  width:220px;flex-shrink:0;background:#0c1c31;
+  padding:20px 12px;border-right:1px solid var(--border);
+}
+.nav-label{
+  color:#7189a8;font-size:11px;font-weight:bold;
+  letter-spacing:1.5px;padding:12px;
+}
+.nav-btn{
+  display:block;width:100%;border:0;background:transparent;
+  color:#bdcce0;text-align:left;padding:13px 14px;
+  margin:3px 0;border-radius:9px;font-size:14px;
+}
+.nav-btn:hover,.nav-btn.active{background:#1b3b60;color:white}
+main{flex:1;padding:27px;min-width:0;max-width:1500px;margin:0 auto;width:100%}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+h2{margin:0 0 7px;font-size:25px}
+.subtitle{color:var(--muted);font-size:14px;margin:0}
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));
+  gap:14px;margin:22px 0;
+}
+.stat,.panel,.project-card,.employee-card,.department-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:13px;
+}
+.stat{padding:18px}
+.stat-label{color:var(--muted);font-size:13px}
+.stat-number{font-size:30px;font-weight:bold;margin-top:9px}
+.stat.blue .stat-number{color:#62aaff}
+.stat.green .stat-number{color:#35d9a2}
+.stat.orange .stat-number{color:#ffbf5c}
+.panel{padding:20px;margin-bottom:18px}
+.panel h3{margin:0 0 15px}
+.grid-two{display:grid;grid-template-columns:1.2fr .8fr;gap:17px}
+.field{margin:13px 0}
+label{display:block;color:#c7d7ec;font-size:13px;margin-bottom:7px}
+input,textarea,select{
+  width:100%;padding:12px;background:#09182a;color:white;
+  border:1px solid var(--border);border-radius:8px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+.primary,.secondary,.success,.danger,.small-btn{
+  border:0;border-radius:8px;padding:11px 16px;color:white;font-weight:bold;
+}
+.primary{background:var(--blue)}
+.primary:hover{background:#126bd7}
+.secondary{background:#29415f}
+.success{background:#138b65}
+.success:hover{background:#0d7654}
+.danger{background:#a83c48}
+.small-btn{padding:8px 11px;font-size:12px;background:#29415f}
+button:disabled{opacity:.45;cursor:not-allowed}
+.project-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.project-card{padding:17px;cursor:pointer;transition:.15s}
+.project-card:hover{border-color:#579dff;transform:translateY(-2px)}
+.project-card h3{margin:0 0 9px;font-size:17px}
+.project-card p{color:var(--muted);font-size:13px;line-height:1.5}
+.card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.status{
+  display:inline-block;border-radius:20px;padding:5px 9px;
+  font-size:11px;font-weight:bold;background:#33445b;color:#d7e5f8;
+}
+.status.progress{background:#173f70;color:#a9d0ff}
+.status.completed{background:#12543f;color:#8ff0c7}
+.status.notstarted{background:#4d3a1e;color:#ffd48b}
+.progress-track{height:7px;background:#263c57;border-radius:20px;margin:13px 0;overflow:hidden}
+.progress-fill{height:100%;background:var(--green);border-radius:20px}
+.muted{color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+.filter-btn{background:#172d48;color:#b9cce4;border:1px solid var(--border);padding:9px 14px;border-radius:8px}
+.filter-btn.active{background:var(--blue);color:white;border-color:var(--blue)}
+.empty{padding:35px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--border);border-radius:12px}
+.department-grid,.employee-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.department-card,.employee-card{padding:18px}
+.department-icon{font-size:28px;margin-bottom:10px}
+.employee-avatar{
+  width:44px;height:44px;border-radius:50%;display:grid;
+  place-items:center;font-weight:bold;font-size:18px;margin-bottom:12px;
+}
+.report{padding:13px 0;border-bottom:1px solid var(--border)}
+.report:last-child{border:0}
+.report strong{display:block;margin-bottom:5px}
+.modal-backdrop{
+  display:none;position:fixed;inset:0;background:#000b;
+  z-index:10;overflow-y:auto;padding:25px;
+}
+.modal-backdrop.show{display:block}
+.modal{
+  max-width:900px;margin:20px auto;background:#10233a;
+  border:1px solid var(--border);border-radius:15px;padding:22px;
+}
+.modal-header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.close-btn{background:#29415f;border:0;color:white;border-radius:8px;padding:8px 12px}
+.task{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.task input{width:17px;height:17px}
+.task label{margin:0;flex:1}
+.task.done label{text-decoration:line-through;color:#8299b5}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.code-area{font-family:Consolas,monospace;min-height:230px;font-size:13px}
+.preview-frame{
+  width:100%;height:500px;border:1px solid var(--border);
+  border-radius:8px;background:white;margin-top:12px;
+}
+.hidden{display:none!important}
+footer{text-align:center;color:#627994;font-size:12px;padding:25px}
+@media(max-width:800px){
+  .layout{display:block}
+  nav{width:100%;display:flex;overflow-x:auto;padding:8px}
+  .nav-label{display:none}
+  .nav-btn{white-space:nowrap;width:auto}
+  main{padding:17px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-two{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
+
 <header>
-  <div class="brand">YWS <span>WORKSHOP</span></div>
-  <small>Yassin Working Station · Boss Control Center</small>
+  <div class="brand">
+    <div class="logo">Y</div>
+    <div>
+      <h1>YWS Workshop</h1>
+      <p>Yassin Working Station</p>
+    </div>
+  </div>
+  <div class="boss">👑 Boss Control Center: <strong>Yassin</strong></div>
 </header>
 
 <div class="layout">
 <nav>
-  <button class="active" data-page="home">Command Center</button>
-  <button data-page="projects">Project Viewer</button>
-  <button data-page="departments">Departments</button>
-  <button data-page="employees">Employees</button>
-  <button data-page="reports">Work Reports</button>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-btn active" data-page="home">🏠 Dashboard</button>
+  <button class="nav-btn" data-page="command">📋 Command Center</button>
+  <button class="nav-btn" data-page="projects">📁 Project Viewer</button>
+  <div class="nav-label">COMPANY</div>
+  <button class="nav-btn" data-page="departments">🏢 Departments</button>
+  <button class="nav-btn" data-page="employees">👥 Employees</button>
+  <button class="nav-btn" data-page="reports">📊 Work Reports</button>
 </nav>
 
 <main>
-<section id="home" class="section active">
-  <h1>Welcome, Boss Yassin</h1>
-  <p>Your company workspace. Workers only receive projects ordered by you.</p>
-
-  <div class="grid">
-    <div class="panel"><small>Total Projects</small><div class="stat" id="statTotal">0</div></div>
-    <div class="panel"><small>In Progress</small><div class="stat" id="statActive">0</div></div>
-    <div class="panel"><small>Completed</small><div class="stat" id="statComplete">0</div></div>
-    <div class="panel"><small>Employees</small><div class="stat" id="statEmployees">8</div></div>
-  </div>
-
-  <div class="panel">
-    <h2>Command Center</h2>
-    <p>Give your workers an order. Describe what you want them to build or research.</p>
-    <form id="commandForm">
-      <label>Project name or order</label>
-      <input id="commandName" placeholder="Example: Build a Pokémon adventure game" required>
-      <label>Project instructions</label>
-      <textarea id="commandDetails" placeholder="Describe exactly what you want the workers to accomplish..."></textarea>
-      <label>Department</label>
-      <select id="commandDepartment"></select>
-      <button type="submit">Send Order to Workers</button>
-    </form>
-    <div class="notice warning">
-      Work tracking is active, but autonomous AI workers are not connected yet.
-      This page does not secretly research or build projects in the background.
+  <section class="page active" id="home">
+    <div class="page-heading">
+      <div>
+        <h2>Welcome to YWS Workshop</h2>
+        <p class="subtitle">Your company workspace. Give your next project an assignment.</p>
+      </div>
+      <button class="primary" onclick="showPage('command')">＋ New Project</button>
     </div>
-  </div>
 
-  <div class="panel" style="margin-top:18px">
-    <div class="between"><h2>Latest Projects</h2><button class="secondary" onclick="showPage('projects')">View All</button></div>
-    <div id="homeProjects"></div>
-  </div>
-</section>
+    <div class="stats">
+      <div class="stat blue"><div class="stat-label">Total Projects</div><div class="stat-number" id="totalCount">0</div></div>
+      <div class="stat"><div class="stat-label">In Progress</div><div class="stat-number" id="progressCount">0</div></div>
+      <div class="stat green"><div class="stat-label">Completed</div><div class="stat-number" id="completedCount">0</div></div>
+      <div class="stat orange"><div class="stat-label">Employees</div><div class="stat-number" id="employeeCount">8</div></div>
+    </div>
 
-<section id="projects" class="section">
-  <h1>Project Viewer</h1>
-  <p>Track every order given by Boss Yassin.</p>
-  <div class="row" style="margin:16px 0">
-    <button class="filter active" data-filter="all">All Projects</button>
-    <button class="filter secondary" data-filter="active">In Progress</button>
-    <button class="filter secondary" data-filter="notstarted">Not Started</button>
-    <button class="filter secondary" data-filter="completed">Completed</button>
-  </div>
-  <div id="projectList" class="grid"></div>
-</section>
+    <div class="grid-two">
+      <div class="panel">
+        <h3>📁 Recent Projects</h3>
+        <div id="homeProjects"></div>
+      </div>
+      <div class="panel">
+        <h3>👑 Boss Yassin's Command</h3>
+        <p class="muted">Create a project and write down what your company should work on.</p>
+        <button class="primary" onclick="showPage('command')">Give a New Assignment</button>
+        <hr style="border-color:var(--border);margin:20px 0">
+        <h3>Company Status</h3>
+        <p class="muted" id="companyStatus">Your company is ready for its first assignment.</p>
+      </div>
+    </div>
+  </section>
 
-<section id="departments" class="section">
-  <h1>Company Departments</h1>
-  <p>Open a department to see its workers and projects.</p>
-  <div class="grid" id="departmentList"></div>
-</section>
+  <section class="page" id="command">
+    <div class="page-heading">
+      <div>
+        <h2>Command Center</h2>
+        <p class="subtitle">Boss Yassin gives the company a new assignment.</p>
+      </div>
+    </div>
+    <div class="panel" style="max-width:750px">
+      <h3>📝 Create a Project</h3>
+      <form id="projectForm">
+        <div class="field">
+          <label for="projectName">Project name</label>
+          <input id="projectName" placeholder="Example: Build a racing game" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="projectDescription">Project instructions</label>
+          <textarea id="projectDescription" placeholder="Explain what the company should build, how it should work, and what the finished result should include." required></textarea>
+        </div>
+        <div class="field">
+          <label for="projectDepartment">Assign department</label>
+          <select id="projectDepartment">
+            <option>Engineering</option>
+            <option>Technology</option>
+            <option>Design</option>
+            <option>Research</option>
+            <option>Construction</option>
+            <option>Game Development</option>
+          </select>
+        </div>
+        <button class="primary" type="submit">🚀 Send Assignment to Company</button>
+      </form>
+    </div>
+  </section>
 
-<section id="employees" class="section">
-  <h1>Employees</h1>
-  <p>Company employee directory and responsibilities.</p>
-  <div class="grid" id="employeeList"></div>
-</section>
+  <section class="page" id="projects">
+    <div class="page-heading">
+      <div>
+        <h2>Project Viewer</h2>
+        <p class="subtitle">Open projects, check progress, and access completed work.</p>
+      </div>
+      <button class="primary" onclick="showPage('command')">＋ New Project</button>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="All">All Projects</button>
+      <button class="filter-btn" data-filter="In Progress">In Progress</button>
+      <button class="filter-btn" data-filter="Completed">Completed</button>
+    </div>
+    <div class="project-list" id="projectList"></div>
+  </section>
 
-<section id="reports" class="section">
-  <h1>Work Reports</h1>
-  <p>Updates entered by the project team.</p>
-  <div class="panel" id="reportList"></div>
-</section>
+  <section class="page" id="departments">
+    <div class="page-heading">
+      <div><h2>Departments</h2><p class="subtitle">The teams that organize company projects.</p></div>
+    </div>
+    <div class="department-grid">
+      <div class="department-card"><div class="department-icon">⚙️</div><h3>Engineering</h3><p class="muted">Machines, structures, vehicles, and inventions.</p></div>
+      <div class="department-card"><div class="department-icon">💻</div><h3>Technology</h3><p class="muted">Software, websites, computers, and systems.</p></div>
+      <div class="department-card"><div class="department-icon">🎨</div><h3>Design</h3><p class="muted">Graphics, appearance, and user experiences.</p></div>
+      <div class="department-card"><div class="department-icon">🔬</div><h3>Research</h3><p class="muted">Planning, learning, and testing ideas.</p></div>
+      <div class="department-card"><div class="department-icon">🏗️</div><h3>Construction</h3><p class="muted">Buildings, facilities, and infrastructure.</p></div>
+      <div class="department-card"><div class="department-icon">🎮</div><h3>Game Development</h3><p class="muted">Games, gameplay, and interactive projects.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="employees">
+    <div class="page-heading">
+      <div><h2>Employees</h2><p class="subtitle">Your company team directory.</p></div>
+    </div>
+    <div class="employee-grid" id="employeeGrid"></div>
+    <p class="muted" style="margin-top:15px">These are sample company team profiles for organizing projects. They are not autonomous AI workers.</p>
+  </section>
+
+  <section class="page" id="reports">
+    <div class="page-heading">
+      <div><h2>Work Reports</h2><p class="subtitle">A record of project activity and completions.</p></div>
+    </div>
+    <div class="panel"><div id="reportList"></div></div>
+  </section>
 </main>
 </div>
 
-<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
- <div class="modal" id="modalContent"></div>
+<footer>YWS Workshop · Boss Yassin's Company Workspace</footer>
+
+<div class="modal-backdrop" id="projectModal" onclick="backdropClose(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="modalTitle">Project</h2>
+        <p class="subtitle" id="modalSubtitle"></p>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕ Close</button>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3>Project Instructions</h3>
+      <p id="modalDescription" class="muted"></p>
+      <div id="modalStatus"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Project Tasks</h3>
+      <div id="taskList"></div>
+      <p class="muted">Check tasks as work is completed. You can mark the project completed when you are ready.</p>
+    </div>
+
+    <div class="panel">
+      <h3>💻 Finished Project Code</h3>
+      <p class="muted">Paste the complete HTML for your finished app or game below, then save it with this project.</p>
+      <textarea class="code-area" id="projectCode" placeholder="Paste your complete HTML code here..."></textarea>
+      <div class="modal-actions">
+        <button class="primary" onclick="saveProjectCode()">Save Code</button>
+        <button class="secondary" onclick="copyProjectCode()">Copy Code</button>
+        <button class="secondary" onclick="downloadProjectCode()">Download HTML</button>
+        <button class="secondary" onclick="previewProject()">Preview App</button>
+      </div>
+      <div id="previewArea" class="hidden">
+        <h3 style="margin-top:20px">App Preview</h3>
+        <iframe class="preview-frame" id="previewFrame" title="Project preview" sandbox="allow-scripts allow-forms"></iframe>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="success" id="completeButton" onclick="markCompleted()">✓ Mark as Completed</button>
+      <button class="danger" onclick="deleteProject()">Delete Project</button>
+    </div>
+    <p class="muted" id="modalMessage" style="margin-top:12px"></p>
+  </div>
 </div>
 
 <script>
-const departments = [
- "Game Development","Space Research","Engineering","Vehicle Design",
- "Construction","Science Laboratory","Technology","Research"
+const PROJECT_KEY = "yws_workshop_projects_v3";
+const REPORT_KEY = "yws_workshop_reports_v3";
+
+const defaultTasks = [
+  "Review the project instructions",
+  "Plan the project",
+  "Research what is needed",
+  "Create the first version",
+  "Test the project",
+  "Fix problems and improve it",
+  "Prepare the final result"
 ];
 
 const employees = [
- {name:"Alex Morgan",role:"Project Manager",dept:"Technology"},
- {name:"Maya Chen",role:"Software Developer",dept:"Game Development"},
- {name:"Daniel Reed",role:"Research Engineer",dept:"Research"},
- {name:"Sofia Patel",role:"Space Engineer",dept:"Space Research"},
- {name:"Noah Brooks",role:"Mechanical Engineer",dept:"Engineering"},
- {name:"Emma Wilson",role:"Designer",dept:"Vehicle Design"},
- {name:"Liam Carter",role:"Quality Tester",dept:"Technology"},
- {name:"Olivia James",role:"Science Researcher",dept:"Science Laboratory"}
+  {name:"Alex",role:"Engineering Manager",color:"#2876b9"},
+  {name:"Mia",role:"Design Specialist",color:"#a34d91"},
+  {name:"Noah",role:"Technology Specialist",color:"#287e70"},
+  {name:"Sofia",role:"Research Specialist",color:"#ad7141"},
+  {name:"Liam",role:"Construction Planner",color:"#5468a9"},
+  {name:"Ava",role:"Game Developer",color:"#a15e3f"},
+  {name:"Ethan",role:"Testing Specialist",color:"#458b55"},
+  {name:"Zoe",role:"Project Coordinator",color:"#7b5cae"}
 ];
 
-const templates = [
- "Write a detailed project requirements document.",
- "Research the tools, technology, and materials required.",
- "Create the first design and technical plan.",
- "Build the first working version or prototype.",
- "Review the work and identify problems.",
- "Test the project and fix the problems found.",
- "Prepare the final deliverables and review them."
-];
+let projects = loadData(PROJECT_KEY, []);
+let reports = loadData(REPORT_KEY, []);
+let currentProjectId = null;
+let currentFilter = "All";
 
-let projects = JSON.parse(localStorage.getItem("yws_projects_v2") || "[]");
-let reports = JSON.parse(localStorage.getItem("yws_reports_v2") || "[]");
-let currentFilter = "all";
+function loadData(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(value) ? value : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
 
-function save(){
- localStorage.setItem("yws_projects_v2",JSON.stringify(projects));
- localStorage.setItem("yws_reports_v2",JSON.stringify(reports));
- render();
+function saveData() {
+  try {
+    localStorage.setItem(PROJECT_KEY, JSON.stringify(projects));
+    localStorage.setItem(REPORT_KEY, JSON.stringify(reports));
+    return true;
+  } catch (error) {
+    alert("Your browser could not save the changes. Check your browser storage settings.");
+    return false;
+  }
 }
-function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function showPage(id){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- render();
-}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-function daysElapsed(project){
- return Math.max(0,Math.floor((Date.now()-project.createdAt)/86400000));
+function makeId() {
+  return (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
-function taskCount(project){return project.tasks.filter(t=>t.done).length}
-function percent(project){
- return project.tasks.length ? Math.round(taskCount(project)/project.tasks.length*100):0;
-}
-function isReady(project){
- return daysElapsed(project)>=7 && project.tasks.every(t=>t.done);
-}
-function status(project){
- if(project.completedAt)return "Completed";
- if(project.started)return "In Progress";
- return "Not Started";
-}
-function createProject(name,details,dept){
- const id="YWS-"+Date.now()+"-"+Math.floor(Math.random()*1000);
- const assigned=employees.filter(e=>e.dept===dept).map(e=>e.name);
- const tasks=templates.map((title,i)=>({
-  id:i,title,done:false,notes:"",assigned:assigned[i%Math.max(1,assigned.length)]||"Project Team"
- }));
- const project={
-  id,name,details,dept,createdAt:Date.now(),started:true,
-  completedAt:null,tasks,logs:[]
- };
- projects.unshift(project);
- addReport(project,"Project order received from Boss Yassin. The team has a seven-day minimum schedule.");
- save();
- openProject(id);
-}
-function addReport(project,message){
- const report={id:Date.now()+Math.random(),projectId:project.id,
-  projectName:project.name,date:new Date().toISOString(),message};
- reports.unshift(report);
-}
-document.getElementById("commandDepartment").innerHTML=
- departments.map(d=>`<option>${escapeHTML(d)}</option>`).join("");
 
-document.getElementById("commandForm").addEventListener("submit",e=>{
- e.preventDefault();
- const name=document.getElementById("commandName").value.trim();
- const details=document.getElementById("commandDetails").value.trim();
- const dept=document.getElementById("commandDepartment").value;
- if(!name)return;
- createProject(name,details,dept);
- e.target.reset();
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function getStatus(project) {
+  return project.completedAt ? "Completed" :
+    project.started ? "In Progress" : "Not Started";
+}
+
+function getProgress(project) {
+  const tasks = project.tasks || [];
+  if (!tasks.length) return 0;
+  return Math.round(tasks.filter(task => task.done).length / tasks.length * 100);
+}
+
+function formatDate(date) {
+  return new Date(date).toLocaleString();
+}
+
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  document.getElementById(pageId).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+  renderAll();
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
 });
 
-function render(){
- document.getElementById("statTotal").textContent=projects.length;
- document.getElementById("statActive").textContent=projects.filter(p=>status(p)==="In Progress").length;
- document.getElementById("statComplete").textContent=projects.filter(p=>status(p)==="Completed").length;
- document.getElementById("statEmployees").textContent=employees.length;
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    currentFilter = button.dataset.filter;
+    document.querySelectorAll(".filter-btn").forEach(item =>
+      item.classList.toggle("active", item === button)
+    );
+    renderProjects();
+  });
+});
 
- document.getElementById("homeProjects").innerHTML=projects.slice(0,4).map(projectCard).join("")||
-  '<div class="empty">No projects yet. Give your workers their first order.</div>';
+document.getElementById("projectForm").addEventListener("submit", event => {
+  event.preventDefault();
 
- const filtered=projects.filter(p=>currentFilter==="all"||
-  (currentFilter==="active"&&status(p)==="In Progress")||
-  (currentFilter==="notstarted"&&status(p)==="Not Started")||
-  (currentFilter==="completed"&&status(p)==="Completed"));
- document.getElementById("projectList").innerHTML=filtered.map(projectCard).join("")||
-  '<div class="empty">No projects in this category.</div>';
+  const name = document.getElementById("projectName").value.trim();
+  const description = document.getElementById("projectDescription").value.trim();
+  const department = document.getElementById("projectDepartment").value;
 
- document.getElementById("departmentList").innerHTML=departments.map(d=>{
-  const count=projects.filter(p=>p.dept===d).length;
-  const staff=employees.filter(e=>e.dept===d).length;
-  return `<div class="card" onclick="openDepartment('${escapeHTML(d)}')">
-   <h3>${escapeHTML(d)}</h3><p>${staff} employees · ${count} projects</p>
-   <span class="tag">Open Department</span></div>`;
- }).join("");
+  if (!name || !description) return;
 
- document.getElementById("employeeList").innerHTML=employees.map(e=>
-  `<div class="card"><h3>${escapeHTML(e.name)}</h3>
-   <p>${escapeHTML(e.role)}</p><span class="tag">${escapeHTML(e.dept)}</span></div>`
- ).join("");
+  const project = {
+    id: makeId(),
+    name,
+    description,
+    department,
+    createdAt: Date.now(),
+    started: true,
+    completedAt: null,
+    tasks: defaultTasks.map(task => ({name:task,done:false})),
+    code: ""
+  };
 
- document.getElementById("reportList").innerHTML=reports.map(r=>
-  `<div class="list-item"><b>${escapeHTML(r.projectName)}</b>
-   <p>${escapeHTML(r.message)}</p><small>${new Date(r.date).toLocaleString()}</small></div>`
- ).join("")||'<div class="empty">No work reports yet.</div>';
-}
-function projectCard(p){
- return `<div class="card" onclick="openProject('${p.id}')">
-  <div class="between"><h3>${escapeHTML(p.name)}</h3>
-  <span class="tag ${p.completedAt?'green':'orange'}">${status(p)}</span></div>
-  <p>${escapeHTML(p.dept)}</p>
-  <div class="progress"><div style="width:${percent(p)}%"></div></div>
-  <small>${percent(p)}% of tasks checked · Day ${Math.min(7,daysElapsed(p)+1)} of 7</small>
- </div>`;
-}
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
- currentFilter=b.dataset.filter;
- document.querySelectorAll(".filter").forEach(x=>{
-  x.classList.remove("active");x.classList.add("secondary");
- });
- b.classList.add("active");b.classList.remove("secondary");
- render();
-}));
+  projects.unshift(project);
+  addReport("New project created: " + name);
+  saveData();
 
-function openModal(html){
- document.getElementById("modalContent").innerHTML=html;
- document.getElementById("modalBg").classList.add("show");
-}
-function closeModal(){document.getElementById("modalBg").classList.remove("show")}
+  event.target.reset();
+  renderAll();
+  openProject(project.id);
+});
 
-function openProject(id){
- const p=projects.find(x=>x.id===id);if(!p)return;
- const elapsed=daysElapsed(p);
- const ready=isReady(p);
- const days=Math.min(7,elapsed);
- const dayBoxes=Array.from({length:7},(_,i)=>
-  `<div class="day ${i<days?'passed':''} ${i===Math.min(6,days)?'current':''}">
-   Day ${i+1}<br>${i<days?'Elapsed':i===days?'Current':'Waiting'}</div>`).join("");
+function addReport(message) {
+  reports.unshift({id:makeId(),message,date:Date.now()});
+  reports = reports.slice(0,100);
+}
 
- openModal(`
-  <div class="between"><div><h2>${escapeHTML(p.name)}</h2>
-  <span class="tag">${escapeHTML(p.dept)}</span>
-  <span class="tag ${p.completedAt?'green':'orange'}">${status(p)}</span></div>
-  <button class="secondary" onclick="closeModal()">Close</button></div>
-  <p>${escapeHTML(p.details||"No extra instructions were provided.")}</p>
-  <div class="notice">Project schedule: at least 7 full real days.
-   Time elapsed: <b>${elapsed} day(s)</b>. Tasks completed: <b>${taskCount(p)}/${p.tasks.length}</b>.</div>
-  <div class="daybox">${dayBoxes}</div>
-  <div class="progress"><div style="width:${percent(p)}%"></div></div>
-  <p>${percent(p)}% of project tasks checked off.</p>
-  <hr><h3>Project Tasks</h3>
-  <p>Check a task only after the work has actually been done.</p>
-  <div>${p.tasks.map((t,i)=>`
-   <div class="task ${t.done?'done':''}">
-    <input type="checkbox" ${t.done?'checked':''}
-      onchange="toggleTask('${p.id}',${i},this.checked)" ${p.completedAt?'disabled':''}>
-    <div style="flex:1"><div class="taskname"><b>${escapeHTML(t.title)}</b></div>
-    <small>Assigned to: ${escapeHTML(t.assigned)}</small>
-    ${t.notes?`<p>${escapeHTML(t.notes)}</p>`:''}</div>
-   </div>`).join("")}</div>
-  <hr><h3>Record Work Completed</h3>
-  <p>Enter what the team actually accomplished. Reports are saved with this project.</p>
-  <textarea id="workNote" placeholder="Describe the real work completed, findings, code written, tests performed, or problems discovered..."></textarea>
-  <button onclick="submitWork('${p.id}')">Save Work Report</button>
-  <hr><h3>Project Work History</h3>
-  <div>${(p.logs||[]).slice().reverse().map(log=>`
-   <div class="list-item"><b>${escapeHTML(log.title)}</b>
-   <p>${escapeHTML(log.text)}</p><small>${new Date(log.date).toLocaleString()}</small></div>
-  `).join("")||'<p>No work has been recorded yet.</p>'}</div>
-  <hr>
-  <div class="notice ${ready?'success':'warning'}">
-   ${p.completedAt?'This project has been marked completed.':
-   ready?'Seven days have passed and all tasks are checked. It is eligible for final review.':
-   `This project cannot be completed yet. ${elapsed<7?`${7-elapsed} more full day(s) must pass.`:"Some tasks are still unfinished."}`}
-  </div>
-  <button ${(!ready||p.completedAt)?'disabled':''} onclick="completeProject('${p.id}')">
-   Submit Final Project
-  </button>
-  <button class="secondary" onclick="closeModal()">Back</button>
- `);
+function renderAll() {
+  renderStats();
+  renderHome();
+  renderProjects();
+  renderEmployees();
+  renderReports();
 }
-function toggleTask(id,index,checked){
- const p=projects.find(x=>x.id===id);if(!p||p.completedAt)return;
- p.tasks[index].done=checked;
- addReport(p,`Task ${checked?'completed':'reopened'}: ${p.tasks[index].title}`);
- save();openProject(id);
+
+function renderStats() {
+  document.getElementById("totalCount").textContent = projects.length;
+  document.getElementById("progressCount").textContent =
+    projects.filter(p => getStatus(p) === "In Progress").length;
+  document.getElementById("completedCount").textContent =
+    projects.filter(p => getStatus(p) === "Completed").length;
+  document.getElementById("employeeCount").textContent = employees.length;
+
+  const completed = projects.filter(p => getStatus(p) === "Completed").length;
+  document.getElementById("companyStatus").textContent =
+    projects.length === 0
+      ? "Your company is ready for its first assignment."
+      : completed + " of " + projects.length + " projects completed.";
 }
-function submitWork(id){
- const p=projects.find(x=>x.id===id);
- const field=document.getElementById("workNote");
- const text=field.value.trim();
- if(!text){alert("Please describe the work completed.");return;}
- const log={title:"Work report",text,date:new Date().toISOString()};
- p.logs=p.logs||[];p.logs.push(log);
- addReport(p,text);
- save();openProject(id);
+
+function projectCard(project) {
+  const status = getStatus(project);
+  const progress = getProgress(project);
+  const badgeClass = status === "Completed" ? "completed" :
+    status === "In Progress" ? "progress" : "notstarted";
+
+  return `
+    <article class="project-card" onclick="openProject('${project.id}')">
+      <div class="card-top">
+        <span class="status ${badgeClass}">${status}</span>
+        <span class="muted">${escapeHTML(project.department)}</span>
+      </div>
+      <h3 style="margin-top:14px">${escapeHTML(project.name)}</h3>
+      <p>${escapeHTML(project.description.slice(0,110))}${project.description.length > 110 ? "…" : ""}</p>
+      <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+      <div class="card-top">
+        <span class="muted">${progress}% tasks done</span>
+        <span class="muted">${(project.tasks || []).filter(t => t.done).length}/${(project.tasks || []).length}</span>
+      </div>
+      <p style="margin-bottom:0;color:#83b9ff">Open project →</p>
+    </article>
+  `;
 }
-function completeProject(id){
- const p=projects.find(x=>x.id===id);
- if(!p||!isReady(p)){alert("The project needs at least seven full days and all tasks completed.");return;}
- p.completedAt=Date.now();
- addReport(p,"Project submitted for final review by Boss Yassin.");
- save();openProject(id);
+
+function renderHome() {
+  const container = document.getElementById("homeProjects");
+  if (!projects.length) {
+    container.innerHTML = '<div class="empty">No projects yet. Create your first assignment!</div>';
+    return;
+  }
+  container.innerHTML = projects.slice(0,4).map(projectCard).join("");
 }
-function openDepartment(dept){
- const staff=employees.filter(e=>e.dept===dept);
- const list=projects.filter(p=>p.dept===dept);
- openModal(`
-  <div class="between"><h2>${escapeHTML(dept)}</h2>
-  <button class="secondary" onclick="closeModal()">Close</button></div>
-  <h3>Department Employees</h3>
-  ${staff.map(e=>`<div class="employee"><b>${escapeHTML(e.name)}</b><br><small>${escapeHTML(e.role)}</small></div>`).join("")}
-  <hr><h3>Department Projects</h3>
-  ${list.map(p=>`<div class="list-item"><b>${escapeHTML(p.name)}</b>
-   <p>${status(p)} · ${percent(p)}% complete</p>
-   <button class="secondary" onclick="openProject('${p.id}')">Open Project</button></div>`).join("")||"<p>No projects assigned yet.</p>"}
-  <hr><h3>Give This Department a New Order</h3>
-  <label>Project name</label><input id="deptProjectName" placeholder="What should the team build?" required>
-  <label>Instructions</label><textarea id="deptProjectDetails" placeholder="Describe the work..."></textarea>
-  <button onclick="assignDepartment('${escapeHTML(dept)}')">Assign Project</button>
- `);
+
+function renderProjects() {
+  const container = document.getElementById("projectList");
+  const filtered = projects.filter(project =>
+    currentFilter === "All" || getStatus(project) === currentFilter
+  );
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty" style="grid-column:1/-1">
+      No ${currentFilter === "All" ? "" : currentFilter.toLowerCase() + " "}projects here yet.
+    </div>`;
+    return;
+  }
+  container.innerHTML = filtered.map(projectCard).join("");
 }
-function assignDepartment(dept){
- const name=document.getElementById("deptProjectName").value.trim();
- const details=document.getElementById("deptProjectDetails").value.trim();
- if(!name){alert("Enter a project name.");return;}
- closeModal();createProject(name,details,dept);
+
+function renderEmployees() {
+  document.getElementById("employeeGrid").innerHTML = employees.map(person => `
+    <div class="employee-card">
+      <div class="employee-avatar" style="background:${person.color}">${person.name[0]}</div>
+      <h3>${escapeHTML(person.name)}</h3>
+      <p class="muted">${escapeHTML(person.role)}</p>
+    </div>
+  `).join("");
 }
-render();
+
+function renderReports() {
+  const container = document.getElementById("reportList");
+  if (!reports.length) {
+    container.innerHTML = '<div class="empty">No work reports yet.</div>';
+    return;
+  }
+  container.innerHTML = reports.map(report => `
+    <div class="report">
+      <strong>${escapeHTML(report.message)}</strong>
+      <span class="muted">${formatDate(report.date)}</span>
+    </div>
+  `).join("");
+}
+
+function openProject(id) {
+  const project = projects.find(item => item.id === id);
+  if (!project) return;
+
+  currentProjectId = id;
+  document.getElementById("modalTitle").textContent = project.name;
+  document.getElementById("modalSubtitle").textContent =
+    project.department + " · Created " + formatDate(project.createdAt);
+  document.getElementById("modalDescription").textContent = project.description;
+  document.getElementById("projectCode").value = project.code || "";
+  document.getElementById("previewArea").classList.add("hidden");
+  document.getElementById("modalMessage").textContent = "";
+  renderModal(project);
+
+  document.getElementById("projectModal").classList.add("show");
+}
+
+function renderModal(project) {
+  const status = getStatus(project);
+  document.getElementById("modalStatus").innerHTML =
+    `<span class="status ${status === "Completed" ? "completed" : "progress"}">${status}</span>
+     <span class="muted" style="margin-left:8px">${getProgress(project)}% tasks completed</span>`;
+
+  document.getElementById("taskList").innerHTML = (project.tasks || []).map((task,index) => `
+    <div class="task ${task.done ? "done" : ""}">
+      <input type="checkbox" id="task-${index}" ${task.done ? "checked" : ""}
+        onchange="toggleTask(${index},this.checked)">
+      <label for="task-${index}">${escapeHTML(task.name)}</label>
+    </div>
+  `).join("");
+
+  const completeButton = document.getElementById("completeButton");
+  completeButton.disabled = !!project.completedAt;
+  completeButton.textContent = project.completedAt
+    ? "✓ Project Completed"
+    : "✓ Mark as Completed";
+}
+
+function toggleTask(index, checked) {
+  const project = projects.find(p => p.id === currentProjectId);
+  if (!project || project.completedAt) return;
+
+  project.tasks[index].done = checked;
+  saveData();
+  renderModal(project);
+  renderAll();
+}
+
+function saveProjectCode() {
+  const project = projects.find(p => p.id === currentProjectId);
+  if (!project) return;
+
+  project.code = document.getElementById("projectCode").value;
+  saveData();
+  document.getElementById("modalMessage").textContent = "Code saved to this project.";
+  addReport("Saved code for: " + project.name);
+  saveData();
+  renderAll();
+}
+
+function markCompleted() {
+  const project = projects.find(p => p.id === currentProjectId);
+  if (!project || project.completedAt) return;
+
+  project.code = document.getElementById("projectCode").value;
+  project.completedAt = Date.now();
+
+  addReport("Project completed: " + project.name);
+  saveData();
+  renderModal(project);
+  renderAll();
+
+  document.getElementById("modalMessage").textContent =
+    "Project marked as completed! Find it in Project Viewer → Completed.";
+}
+
+function previewProject() {
+  const project = projects.find(p => p.id === currentProjectId);
+  if (!project) return;
+
+  const code = document.getElementById("projectCode").value;
+  if (!code.trim()) {
+    alert("Paste your HTML code first, then preview it.");
+    return;
+  }
+
+  project.code = code;
+  saveData();
+
+  const area = document.getElementById("previewArea");
+  area.classList.remove("hidden");
+  document.getElementById("previewFrame").srcdoc = code;
+  area.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function copyProjectCode() {
+  const code = document.getElementById("projectCode").value;
+  if (!code.trim()) {
+    alert("There is no code to copy yet.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(code);
+    document.getElementById("modalMessage").textContent = "Code copied!";
+  } catch (error) {
+    const box = document.getElementById("projectCode");
+    box.focus();
+    box.select();
+    document.execCommand("copy");
+    document.getElementById("modalMessage").textContent = "Code selected for copying.";
+  }
+}
+
+function downloadProjectCode() {
+  const code = document.getElementById("projectCode").value;
+  if (!code.trim()) {
+    alert("Paste your HTML code first.");
+    return;
+  }
+
+  const project = projects.find(p => p.id === currentProjectId);
+  const blob = new Blob([code], {type:"text/html"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = (project ? project.name : "YWS-project")
+    .replace(/[^a-z0-9-_]/gi,"-") + ".html";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function deleteProject() {
+  const project = projects.find(p => p.id === currentProjectId);
+  if (!project) return;
+
+  if (!confirm('Delete "' + project.name + '"? This cannot be undone.')) return;
+
+  projects = projects.filter(p => p.id !== currentProjectId);
+  addReport("Project deleted: " + project.name);
+  saveData();
+  closeModal();
+  renderAll();
+}
+
+function closeModal() {
+  document.getElementById("projectModal").classList.remove("show");
+  document.getElementById("previewFrame").srcdoc = "";
+  currentProjectId = null;
+}
+
+function backdropClose(event) {
+  if (event.target.id === "projectModal") closeModal();
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+renderAll();
 </script>
 </body>
 </html>
